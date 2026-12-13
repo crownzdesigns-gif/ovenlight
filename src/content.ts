@@ -12,7 +12,7 @@ export type Ingredient =
   | 'pickles'
   | 'bacon'
 
-export const brand = { name: 'Ovenlight', sub: 'Smash Burgers · Lagos' }
+export const brand = { name: 'Ovenlight', sub: 'Smash Burgers · Open Late' }
 
 export const nav = [
   { label: 'Menu', href: '#menu' },
@@ -22,7 +22,7 @@ export const nav = [
 ]
 
 export const hero = {
-  eyebrow: 'Smash burgers · Lagos',
+  eyebrow: 'Smash burgers · Open late',
   title: ['Hot off', 'the', 'grill.'],
   sub: 'Crisp-edged beef, melted cheddar and a butter-toasted bun. Meet the Ovenlight Classic.',
   scroll: 'See what goes in',
@@ -30,7 +30,7 @@ export const hero = {
 
 /** The scroll story: each step drops one ingredient and swaps the copy + background. */
 export const story: { layer: Ingredient; kicker: string; title: string; body: string; bg: string; ink: string }[] = [
-  { layer: 'bun-bottom', kicker: '01 — The bun', title: 'Brioche, toasted in butter.', body: 'Baked fresh in Yaba and toasted on the grill. Soft in the middle, golden at the edges.', bg: '#f1e4d0', ink: '#2a1a10' },
+  { layer: 'bun-bottom', kicker: '01 — The bun', title: 'Brioche, toasted in butter.', body: 'Baked fresh every morning and toasted on the grill. Soft in the middle, golden at the edges.', bg: '#f1e4d0', ink: '#2a1a10' },
   { layer: 'patty', kicker: '02 — The smash', title: 'Beef with a proper crust.', body: 'Chuck and brisket, ground in-house and smashed onto a hot grill for crisp, browned edges.', bg: '#3a2117', ink: '#f8ead8' },
   { layer: 'cheese', kicker: '03 — The melt', title: 'Melted cheddar.', body: 'A slice of aged cheddar, melted over the patty while it is still on the grill.', bg: '#e8a23a', ink: '#2a1a10' },
   { layer: 'lettuce', kicker: '04 — The crunch', title: 'A little crunch.', body: 'Fresh lettuce adds a cool, crisp bite between the beef and the bun.', bg: '#4f6d33', ink: '#f6f3e6' },
@@ -154,7 +154,7 @@ export const checkout = {
   addressPlaceholder: 'Street, area, landmark',
   name: 'Name',
   phone: 'Phone',
-  phonePlaceholder: '080 0000 0000',
+  phonePlaceholder: '(555) 010-2030',
   notes: 'Notes for the kitchen',
   notesPlaceholder: 'No onions, extra napkins…',
   optional: 'optional',
@@ -180,9 +180,9 @@ export const locations = {
   eyebrow: 'Find us',
   title: 'Find an Ovenlight near you.',
   items: [
-    { name: 'Lekki Phase 1', address: '14 Admiralty Way', hours: 'Daily · 11am – 2am' },
-    { name: 'Victoria Island', address: '3 Ozumba Mbadiwe Ave', hours: 'Daily · 11am – 1am' },
-    { name: 'Ikeja GRA', address: '22 Isaac John St', hours: 'Daily · 12pm – 12am' },
+    { name: 'Downtown', address: '120 Market Street', hours: 'Daily · 11am – 2am' },
+    { name: 'Riverside', address: '48 Mill Road', hours: 'Daily · 11am – 1am' },
+    { name: 'Northgate', address: '9 Elm Avenue', hours: 'Daily · 12pm – 12am' },
   ],
 }
 

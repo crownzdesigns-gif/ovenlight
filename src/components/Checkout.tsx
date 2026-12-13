@@ -116,7 +116,7 @@ export function Checkout({ open, items, onClose, onPlaced }: { open: boolean; it
               {method === 'pickup' ? (
                 <Field label={c.store}>
                   {(id) => (
-                    <select id={id} value={store} onChange={(e) => setStore(e.target.value)} className={inputCls}>
+                    <select id={id} value={store} onChange={(e) => setStore(e.target.value)} className={`${inputCls} select-chevron cursor-pointer appearance-none pr-11`}>
                       {locations.items.map((l) => (
                         <option key={l.name} value={l.name}>{`${l.name} — ${l.address}`}</option>
                       ))}
