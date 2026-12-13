@@ -1,0 +1,95 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #f1e4d0;
+  --color-cocoa: #2a1a10;
+  --color-caramel: #b9692c;
+  --color-crumb: #c98a4b;
+}
+
+html {
+  background: var(--color-cream);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-caramel);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.rise {
+  animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Builder: each layer of a re-keyed stack drops in, staggered bottom-up by --i */
+@keyframes drop {
+  0% { opacity: 0; transform: translate3d(0, -70%, 0); }
+  70% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(0.92); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
+}
+
+.drop {
+  transform-origin: 50% 100%;
+  animation: drop 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Splashes (see src/lib/splash.ts): nodes live inside a zero-height anchor on the landing line */
+.splash-img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 175%;
+  max-width: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  /* the generated splashes touch their frame edges; feather them so no hard line shows */
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+.splash-p {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin: -6px 0 0 -6px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.splash-drop { border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow: inset -1px -2px 2px rgba(0, 0, 0, 0.18), inset 1px 1px 1px rgba(255, 255, 255, 0.5); }
+.splash-seed { border-radius: 50%; box-shadow: inset -1px -1px 1px rgba(120, 90, 40, 0.35); }
+.splash-crumb { border-radius: 38% 62% 45% 55% / 52% 40% 60% 48%; }
+
+/* Checkout dialog: rises in with a soft settle, exits faster and smaller (see Checkout.tsx) */
+@keyframes sheet-in { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes sheet-out { to { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); } }
+@keyframes veil-in { from { opacity: 0; } }
+@keyframes veil-out { to { opacity: 0; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.25); filter: blur(4px); } }
+
+.checkout[open] { animation: sheet-in 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+.checkout::backdrop { background: rgb(20 12 8 / 0.55); backdrop-filter: blur(6px); animation: veil-in 0.32s ease-out; }
+.checkout.closing { animation: sheet-out 0.2s ease-out forwards; }
+.checkout.closing::backdrop { animation: veil-out 0.2s ease-out forwards; }
+.done-check { animation: pop 0.4s cubic-bezier(0.2, 0, 0, 1) both; }
+html:has(.checkout[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .drop, .checkout[open], .checkout::backdrop, .checkout.closing, .done-check { animation: none !important; }
+}
