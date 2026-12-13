@@ -69,7 +69,7 @@ export function Builder({ items, onAdd, onRemove, onClear, onCheckout }: { items
   const toggle = (k: Ingredient) => setExtras((e) => (e.includes(k) ? e.filter((x) => x !== k) : [...e, k]))
 
   return (
-    <section id="builder" className="scroll-mt-24 bg-cream px-5 py-24 text-cocoa sm:px-10" aria-labelledby="builder-title">
+    <section id="builder" className="bg-cream px-5 py-24 text-cocoa sm:px-10" aria-labelledby="builder-title">
       <div className="mx-auto max-w-7xl">
         <p className="text-xs font-bold uppercase tracking-[.25em] text-caramel">{builder.eyebrow}</p>
         <h2 id="builder-title" className="mt-2 text-balance font-serif text-5xl font-extrabold sm:text-7xl">{builder.title}</h2>
@@ -131,7 +131,7 @@ export function Builder({ items, onAdd, onRemove, onClear, onCheckout }: { items
 
 function OrderPanel({ items, onRemove, onClear, onCheckout }: { items: OrderItem[]; onRemove: (id: string) => void; onClear: () => void; onCheckout: () => void }) {
   return (
-    <div id="order" className="mt-16 scroll-mt-24 rounded-[32px] bg-white/45 p-5 shadow-[inset_0_0_0_2px_rgba(42,26,16,.12)] sm:p-8">
+    <div id="order" className="mt-16 rounded-[32px] bg-white/45 p-5 shadow-[inset_0_0_0_2px_rgba(42,26,16,.12)] sm:p-8">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-serif text-3xl font-extrabold">{order.title}</h3>
         <div className="flex items-center gap-4">

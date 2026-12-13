@@ -3,6 +3,7 @@ import { classic, cost, hero, usd, reveal, story } from '../content'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 import { SPEC } from '../lib/ingredients'
 import { burst } from '../lib/splash'
+import { navigating } from '../lib/nav'
 import { Stack } from './Stack'
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
@@ -49,7 +50,7 @@ export function StackStory({ onOrder }: { onOrder: () => void }) {
       const span = el.offsetHeight - window.innerHeight
       const p = clamp(-rect.top / span)
       const t = p * (steps + 1)
-      const smooth = lastT !== null && Math.abs(t - lastT) < 1
+      const smooth = lastT !== null && Math.abs(t - lastT) < 1 && !navigating()
 
       refs.forEach((r, i) => {
         const node = r.current

@@ -188,7 +188,7 @@ export const locations = {
 
 export const footer = {
   line: 'Ovenlight is a concept restaurant. Checkout is a demo and no real orders are sent.',
-  links: ['Instagram', 'Delivery areas', 'Allergens', 'Careers'],
+  links: [...nav, { label: 'Back to top', href: '#top' }],
 }
 
 export const assets = {

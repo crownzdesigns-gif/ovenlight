@@ -11,6 +11,8 @@
 }
 
 html {
+  /* keeps anchored sections clear of the floating header pill */
+  scroll-padding-top: 6rem;
   background: var(--color-cream);
   color: var(--color-cocoa);
   font-family: var(--font-sans);
@@ -23,9 +25,9 @@ body {
 }
 
 :focus-visible {
+  /* the outline follows each element's own radius; never reshape the element on focus */
   outline: 2px solid var(--color-caramel);
   outline-offset: 3px;
-  border-radius: 8px;
 }
 
 @keyframes rise {
